@@ -11,7 +11,7 @@
 <link rel="icon" type="image/png" href="apple-touch-icon.png" />
 <title>Plant Care</title>
 <style>
-:root{--moss:#2d4a2e;--sage:#6b9e6f;--sagel:#a8c9a8;--cream:#f4f0e6;--parch:#ede8da;--terra:#a9532d;--muted:#685f52;--ink:#1c2b1d;--rule:rgba(107,158,111,.3);--blue:#3f748d}
+:root{--card:#fff;--track:#e2d9c6;--accent:#2d4a2e;--nowbg:rgba(45,74,46,.07);--warn:#fdf0ec;--toast:#1c2b1d;--moss:#2d4a2e;--sage:#6b9e6f;--sagel:#a8c9a8;--cream:#f4f0e6;--parch:#ede8da;--terra:#a9532d;--muted:#685f52;--ink:#1c2b1d;--rule:rgba(107,158,111,.3);--blue:#3f748d}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;background:var(--cream);color:var(--ink);font-family:Georgia,serif;-webkit-text-size-adjust:100%}
 button,input,textarea{font:inherit;color:inherit}
@@ -28,7 +28,7 @@ main{padding:16px}
 h2{font-size:18px;font-weight:700;margin:22px 0 8px}
 h2:first-child{margin-top:0}
 .note{font-size:14px;color:var(--muted);line-height:1.45;margin:0 0 12px}
-.card{background:#fff;border:1px solid var(--rule);border-radius:12px;padding:12px 14px;margin-bottom:10px}
+.card{background:var(--card);border:1px solid var(--rule);border-radius:12px;padding:12px 14px;margin-bottom:10px}
 .top{display:flex;gap:10px;align-items:center}
 .em{font-size:24px;flex:none}
 .nm{flex:1;min-width:0}
@@ -37,12 +37,12 @@ h2:first-child{margin-top:0}
 .nm .late{color:var(--terra)}
 .chk{font-size:14px;line-height:1.4;margin:8px 0 0}
 .acts{display:flex;gap:8px;margin-top:10px}
-.btn{min-height:44px;border-radius:22px;border:1px solid var(--sage);background:none;color:var(--moss);padding:0 16px;font-size:15px}
-.btn.go{background:var(--moss);border-color:var(--moss);color:#fff}
+.btn{min-height:44px;border-radius:22px;border:1px solid var(--sage);background:none;color:var(--accent);padding:0 16px;font-size:15px}
+.btn.go{background:var(--moss);border-color:var(--accent);color:#fff}
 .btn.sm{flex:none;padding:0 13px;font-size:14px}
 .job{display:flex;gap:12px;align-items:flex-start;padding:10px 0;font-size:15px;line-height:1.4;border-top:1px solid var(--rule)}
 .job:first-child{border-top:0}
-.job input{width:22px;height:22px;flex:none;margin:0;accent-color:var(--moss)}
+.job input{width:22px;height:22px;flex:none;margin:0;accent-color:var(--sage)}
 .job.done span{opacity:.55;text-decoration:line-through}
 .week{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;font-size:15px}
 .week .btn{width:44px;padding:0;font-size:20px}
@@ -53,13 +53,13 @@ h2:first-child{margin-top:0}
 .cn b{font-weight:400;font-size:13px;line-height:1.2}
 .cn span{font:11px monospace;color:var(--muted);margin-top:1px}
 .cc{flex:1;min-width:0;position:relative;display:flex;align-items:center;justify-content:center;border:0;background:none;padding:0;border-radius:0}
-.cc.now{background:rgba(45,74,46,.07)}
-.bar{position:absolute;left:2px;right:2px;top:calc(50% - 3px);height:6px;border-radius:3px;background:#e2d9c6;overflow:hidden}
+.cc.now{background:var(--nowbg)}
+.bar{position:absolute;left:2px;right:2px;top:calc(50% - 3px);height:6px;border-radius:3px;background:var(--track);overflow:hidden}
 .bar i{display:block;height:100%;border-radius:3px;opacity:.75}
 .dot{position:relative;width:24px;height:24px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:12px;font-style:normal;flex:none}
 .dot.ok{background:var(--moss);color:#fff}.dot.due{background:var(--sage);box-shadow:0 2px 8px rgba(107,158,111,.5)}.dot.over{background:#c4714a}.dot.fnow{background:var(--moss);box-shadow:0 2px 8px rgba(107,158,111,.5)}.dot.bw.fnow{background:#d4a040}.dot.wide{width:auto;min-width:24px;padding:0 3px;border-radius:12px;font-size:10px;letter-spacing:-1px;z-index:1}.dot.up{background:var(--parch);border:1.5px solid var(--sagel)}
 .ch{flex:1;text-align:center;font:12px monospace;color:var(--muted);line-height:1.6}
-.ch.now{color:var(--moss);font-weight:700}.ch.now span{display:inline-block;min-width:22px;height:22px;line-height:22px;border-radius:50%;background:var(--moss);color:#fff}
+.ch.now{color:var(--accent);font-weight:700}.ch.now span{display:inline-block;min-width:22px;height:22px;line-height:22px;border-radius:50%;background:var(--moss);color:#fff}
 .gr{display:flex;align-items:center;gap:10px;padding:12px 16px 6px}.gr:after{content:"";flex:1;height:1px;background:var(--rule)}
 .gr span{color:#fff;font:11px monospace;letter-spacing:.08em;text-transform:uppercase;padding:4px 10px;border-radius:20px}
 .lg{display:flex;flex-wrap:wrap;gap:10px 16px;margin:16px 0 12px;font-size:13px;color:var(--muted)}.lg>span{display:flex;align-items:center;gap:6px}
@@ -68,27 +68,28 @@ summary::-webkit-details-marker{display:none}
 summary .ar{color:var(--sage);font-size:20px}
 details[open] .ar{transform:rotate(90deg)}
 dl{margin:10px 0 0}
-dt{font-size:13px;font-weight:700;color:var(--moss);margin-top:10px}
+dt{font-size:13px;font-weight:700;color:var(--accent);margin-top:10px}
 dd{margin:2px 0 0;font-size:15px;line-height:1.45}
 label.d{display:block;font-size:14px;margin-top:14px}
-input[type=date]{display:block;margin-top:4px;min-height:44px;font-size:16px;border:1px solid var(--sage);border-radius:10px;padding:0 10px;background:#fff}
+input[type=date]{display:block;margin-top:4px;min-height:44px;font-size:16px;border:1px solid var(--sage);border-radius:10px;padding:0 10px;background:var(--card)}
 textarea{width:100%;height:90px;font:13px monospace;border:1px solid var(--sage);border-radius:10px;padding:8px;margin:8px 0;font-size:16px}
-.row{display:flex;align-items:center;gap:6px;background:#fff;border:1px solid var(--rule);border-bottom:0;padding:5px 8px 5px 0}
+.row{display:flex;align-items:center;gap:5px;background:var(--card);border:1px solid var(--rule);border-bottom:0;padding:5px 8px 5px 0}
 .rows .row:first-child{border-radius:12px 12px 0 0}.rows .row:last-child{border-radius:0 0 12px 12px;border-bottom:1px solid var(--rule)}.rows .row:only-child{border-radius:12px}
 .rows{margin-bottom:10px}
-.ri{flex:1;min-width:0;display:flex;align-items:center;gap:9px;border:0;background:none;text-align:left;padding:3px 0 3px 10px;min-height:46px}
+.ri{flex:1;min-width:0;display:flex;align-items:center;gap:7px;border:0;background:none;text-align:left;padding:3px 0 3px 10px;min-height:46px}
 .ri .em{font-size:20px}.ri b{display:block;font-size:15px;line-height:1.2;font-weight:700}.ri .s{display:block;font-size:12.5px;color:var(--muted);line-height:1.25;margin-top:1px}.ri .late{color:var(--terra)}
-.row .btn{min-height:44px;padding:0 11px;font-size:14px;flex:none}
-.prog{height:8px;border-radius:4px;background:#e2d9c6;overflow:hidden;margin:0 0 12px}.prog i{display:block;height:100%;background:var(--sage);border-radius:4px}
+.row .btn{min-height:44px;padding:0 8px;font:13px -apple-system,system-ui,sans-serif;flex:none}.btn.dry{border-color:#c4714a;color:var(--terra)}
+@media (max-width:359px){.row{flex-wrap:wrap;justify-content:flex-end}.row .ri{flex-basis:100%}}
+.prog{height:8px;border-radius:4px;background:var(--track);overflow:hidden;margin:0 0 12px}.prog i{display:block;height:100%;background:var(--sage);border-radius:4px}
 .hd2{display:flex;justify-content:space-between;align-items:baseline}.hd2 span{font-size:14px;color:var(--muted)}
-.win{text-align:center;background:#fff;border:1px solid var(--rule);border-radius:12px;padding:18px;margin-bottom:12px}.win svg{display:block;margin:0 auto 6px}
+.win{text-align:center;background:var(--card);border:1px solid var(--rule);border-radius:12px;padding:18px;margin-bottom:12px}.win svg{display:block;margin:0 auto 6px}
 .win.play .stem{stroke-dasharray:60;animation:grow .8s ease-out both}.win.play .lf{transform-box:fill-box;animation:pop .5s cubic-bezier(.3,1.6,.6,1) both}.win.play .l1{transform-origin:100% 100%;animation-delay:.6s}.win.play .l2{transform-origin:0 100%;animation-delay:.8s}
 @keyframes grow{from{stroke-dashoffset:60}to{stroke-dashoffset:0}}@keyframes pop{from{transform:scale(0)}to{transform:scale(1)}}
 #rain{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:8}#rain i{position:absolute;top:-40px;font-style:normal;font-size:22px;animation:fall 2.4s ease-in both}
 @keyframes fall{to{transform:translateY(110vh) rotate(220deg);opacity:.2}}
 @media (prefers-reduced-motion:reduce){#rain{display:none}.win.play *{animation:none!important}}
-.tip{background:#fff;border:1px solid var(--sage);border-radius:12px;padding:12px 14px;margin-bottom:12px;font-size:15px;line-height:1.4}
-.fld{display:block;font-size:14px;margin:12px 0 0}.fld input,.fld select,.fld textarea{display:block;width:100%;margin-top:4px;min-height:44px;font-size:16px;font-family:inherit;border:1px solid var(--sage);border-radius:10px;padding:8px 10px;background:#fff;color:var(--ink)}
+.tip{background:var(--card);border:1px solid var(--sage);border-radius:12px;padding:12px 14px;margin-bottom:12px;font-size:15px;line-height:1.4}
+.fld{display:block;font-size:14px;margin:12px 0 0}.fld input,.fld select,.fld textarea{display:block;width:100%;margin-top:4px;min-height:44px;font-size:16px;font-family:inherit;border:1px solid var(--sage);border-radius:10px;padding:8px 10px;background:var(--card);color:var(--ink)}
 .two{display:flex;gap:10px}.two>*{flex:1;min-width:0}
 .ent{padding:12px 0;border-top:1px solid var(--rule);font-size:15px;line-height:1.4}.ent:first-child{border-top:0;padding-top:0}
 .ent img,.cmp img,.prev{display:block;width:100%;border-radius:10px;margin-top:8px;background:var(--parch);min-height:60px}
@@ -98,10 +99,15 @@ textarea{width:100%;height:90px;font:13px monospace;border:1px solid var(--sage)
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
 .file{position:relative;overflow:hidden;display:inline-flex;align-items:center}.file input{position:absolute;inset:0;opacity:0;font-size:60px}
 .file:focus-within{outline:3px solid var(--blue);outline-offset:2px}
-#toast{position:fixed;left:16px;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));max-width:648px;margin:auto;background:var(--ink);color:#fff;border-radius:12px;padding:8px 8px 8px 16px;display:none;align-items:center;justify-content:space-between;font-size:15px;z-index:9}
+#toast{position:fixed;left:16px;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));max-width:648px;margin:auto;background:var(--toast);color:#fff;border-radius:12px;padding:8px 8px 8px 16px;display:none;align-items:center;justify-content:space-between;font-size:15px;z-index:9}
 #toast button{background:none;border:0;color:#cfe6cf;font-weight:700;min-height:44px;padding:0 14px}
-.warn{background:#fdf0ec;border:1px solid var(--terra);border-radius:12px;padding:12px;font-size:14px;margin-bottom:12px}
+.warn{background:var(--warn);border:1px solid var(--terra);border-radius:12px;padding:12px;font-size:14px;margin-bottom:12px}
 :focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+html[data-theme=dark]{color-scheme:dark;--moss:#3a6340;--sage:#7fb283;--sagel:#8fbd90;--cream:#121813;--parch:#2a352c;--terra:#f2a583;--muted:#a8b5a5;--ink:#e9efe5;--rule:rgba(168,201,168,.2);--card:#1d261f;--track:#37443a;--accent:#bfe0bf;--nowbg:rgba(168,201,168,.1);--warn:#3a241b;--toast:#3a4a3d}
+html[data-theme=dark] header,html[data-theme=dark] nav,html[data-theme=dark] #bar{background:#1f3522}
+html[data-theme=dark] .dot.due{background:#4f8354}
+.rm{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:20px 0 8px}.rm h2{margin:0}.rm .btn{font:13px -apple-system,system-ui,sans-serif;padding:0 13px}
+.ans{margin-top:16px;padding-top:12px;border-top:1px solid var(--rule);font-size:15px;line-height:1.45}.ans p{margin:0 0 10px}
 </style>
 </head>
 <body>
@@ -127,8 +133,10 @@ const PLANTS = [
  {id:"olive",name:"Olive Tree",latin:"Olea europaea",emoji:"🫒",w:14,g:7,check:"Water when the top 3–4 cm is dry.",light:"Several hours of direct sun.",care:"Move it from the side table to a sunny window. Likes a cool winter spot and gritty, fast-draining soil."},
  {id:"fiddle",name:"Fiddle Leaf Fig",latin:"Ficus lyrata",emoji:"🎻",w:14,g:8,check:"Water when the top 5 cm is dry.",light:"Bright, indirect light, close to a window.",care:"Turn it a quarter turn monthly, but keep it in one place. Dust the leaves. The sap irritates skin, and it is toxic if chewed."},
  {id:"audrey",name:"Ficus Audrey",latin:"Ficus benghalensis",emoji:"🌿",w:14,g:8,check:"Water when the top 4–5 cm is dry.",light:"Bright, indirect light.",care:"Keep its spot and watering steady. Repot in spring if roots are circling. The sap irritates skin, and it is toxic if chewed."},
- {id:"pothos",name:"Golden Pothos",latin:"Epipremnum aureum",emoji:"🍃",w:14,g:8,check:"Water when the top half of the pot is dry.",light:"Medium to bright, indirect light.",care:"More light brings back the yellow marbling. Root trimmings in water and plant them back in the pot. Toxic if chewed."},
+ {id:"pothos",name:"Golden Pothos (bedroom)",latin:"Epipremnum aureum",emoji:"🍃",w:14,g:8,check:"Water when the top half of the pot is dry.",light:"Medium to bright, indirect light.",care:"More light brings back the yellow marbling. Root trimmings in water and plant them back in the pot. Toxic if chewed."},
+ {id:"pothos2",name:"Golden Pothos (dining)",latin:"Epipremnum aureum",emoji:"🍃",w:14,g:8,check:"Water when the top half of the pot is dry.",light:"Medium to bright, indirect light.",care:"More light brings back the yellow marbling. Root trimmings in water and plant them back in the pot. Toxic if chewed."},
  {id:"rubber",name:"Rubber Plant",latin:"Ficus elastica",emoji:"🌿",w:16,g:9,check:"Water when the top 5 cm is dry.",light:"Bright, indirect light.",care:"Wipe the leaves. Cut long stems back in spring just above a leaf to make it branch. The sap irritates skin, and it is toxic if chewed."},
+ {id:"variegated",name:"Variegated Rubber Plant",latin:"Ficus elastica",emoji:"🌿",w:16,g:9,check:"Water when the top 5 cm is dry.",light:"Bright, indirect light.",care:"Needs more light than the dark-leaved one. The sap irritates skin, and it is toxic if chewed."},
  {id:"cutting",name:"Rubber Plant Cutting",latin:"Ficus elastica, in water",emoji:"🫙",w:7,g:7,verb:"Water changed",check:"Replace the jar water every week.",light:"Bright, indirect light.",care:"Pot it once the roots are about 5 cm long. Toxic if chewed."},
  {id:"castiron",name:"Cast Iron Plant",latin:"Aspidistra elatior",emoji:"🌾",w:18,g:12,check:"Water when the top half of the pot is dry.",light:"Low to medium light. No direct sun.",care:"The best choice for a dim corner. Disturb the roots as little as possible."},
  {id:"ponytail",name:"Ponytail Palm",latin:"Beaucarnea recurvata",emoji:"🌴",w:32,g:17,check:"Water when the soil is dry to the bottom.",light:"Your brightest window.",care:"Stores water in its trunk, so too much water is the main risk. Trim brown tips and pull off dead lower leaves."},
@@ -142,13 +150,51 @@ const PLANTS = [
 
  {id:"basil",name:"Basil",latin:"Ocimum basilicum",emoji:"🌱",gone:1,w:3,g:1,check:"Water when the surface starts to dry.",light:"Full sun.",care:"Harvest from the top, just above a leaf pair. Pinch off flower buds."},
  {id:"strawberry",name:"Albion Strawberry",latin:"Fragaria × ananassa",emoji:"🍓",gone:1,w:14,g:2,check:"Water when the top 2 cm is dry.",light:"Full sun.",care:"Remove runners so its energy goes to fruit. It goes dormant in winter."},
- {id:"variegated",name:"Variegated Rubber Plant",latin:"Ficus elastica",emoji:"🌿",gone:1,w:16,g:9,check:"Water when the top 5 cm is dry.",light:"Bright, indirect light.",care:"Needs more light than the dark-leaved one. The sap irritates skin, and it is toxic if chewed."},
  {id:"corn",name:"Corn Plant",latin:"Dracaena fragrans",emoji:"🌴",gone:1,w:18,g:10,check:"Water when the top half of the pot is dry.",light:"Medium, indirect light.",care:"Brown tips usually mean dry air or tap water minerals. Toxic to pets if chewed."}
 ];
 /* Feeding. d = every d days between months a and b; m = once in each listed month. */
 const TYPES={wc:{e:"🪱",t:"Worm castings",how:"Spread 1–2 tbsp on the soil (a pinch for small pots), then water it in."},bw:{e:"🍌",t:"Banana water",how:"Use it strained and fresh, in place of a normal watering. Skip it if you have fungus gnats."},bm:{e:"🦴",t:"Bone meal",how:"Mix it into the soil at the label dose. Keep it away from pets."},of:{e:"🧪",t:"Orchid food",how:"Use a quarter of the label dose when you water. Castings clog orchid bark."}};
 const wc=(d,a,b)=>({d:d,a:a||4,b:b||9});
-const FEED={fittonia:{wc:wc(30)},moss:{wc:wc(30)},eucalyptus:{wc:wc(30)},swedish:{wc:wc(30,4,8)},aralia:{wc:wc(49,4,8)},orchid:{of:wc(14)},goldfish:{wc:wc(30),bw:wc(30)},strelitzia:{wc:wc(30),bw:wc(14)},zigzag:{wc:wc(30)},olive:{wc:wc(49,4,8)},fiddle:{wc:wc(30)},audrey:{wc:wc(30)},pothos:{wc:wc(30),bw:wc(30)},rubber:{wc:wc(30)},castiron:{wc:wc(49,4,8)},ponytail:{wc:{m:[4]}},snake:{wc:{m:[4,7]}},hydrangea:{wc:wc(30,4,8)},rhodo:{wc:wc(30,4,7)},lavender:{bm:{m:[3]},bw:wc(25,5,8)},dahlia1:{wc:wc(30,5,8),bw:wc(14,5,7),bm:{m:[5]}},dahlia2:{wc:wc(30,5,8),bw:wc(14,5,7),bm:{m:[5]}},basil:{wc:wc(30),bw:wc(14)},strawberry:{wc:wc(30),bw:wc(14,5,8),bm:{m:[4]}},variegated:{wc:wc(30)},corn:{wc:wc(49,4,8)}};
+const FEED={fittonia:{wc:wc(30)},moss:{wc:wc(30)},eucalyptus:{wc:wc(30)},swedish:{wc:wc(30,4,8)},aralia:{wc:wc(49,4,8)},orchid:{of:wc(14)},goldfish:{wc:wc(30),bw:wc(30)},strelitzia:{wc:wc(30),bw:wc(14)},zigzag:{wc:wc(30)},olive:{wc:wc(49,4,8)},fiddle:{wc:wc(30)},audrey:{wc:wc(30)},pothos:{wc:wc(30),bw:wc(30)},pothos2:{wc:wc(30),bw:wc(30)},rubber:{wc:wc(30)},castiron:{wc:wc(49,4,8)},ponytail:{wc:{m:[4]}},snake:{wc:{m:[4,7]}},hydrangea:{wc:wc(30,4,8)},rhodo:{wc:wc(30,4,7)},lavender:{bm:{m:[3]},bw:wc(25,5,8)},dahlia1:{wc:wc(30,5,8),bw:wc(14,5,7),bm:{m:[5]}},dahlia2:{wc:wc(30,5,8),bw:wc(14,5,7),bm:{m:[5]}},basil:{wc:wc(30),bw:wc(14)},strawberry:{wc:wc(30),bw:wc(14,5,8),bm:{m:[4]}},variegated:{wc:wc(30)},corn:{wc:wc(49,4,8)}};
+const ROOMS=["Living room","Dining & kitchen","Bedroom","Bathroom","Office","Balcony"];
+const HOME={"Bedroom":["pothos","fiddle"],"Dining & kitchen":["pothos2","fittonia","variegated","olive","castiron","goldfish","audrey","strelitzia"]};
+const roomOf=p=>S.room[p.id]||(p.out?"Balcony":Object.keys(HOME).find(k=>HOME[k].includes(p.id))||"Living room");
+/* problem helper: [likely cause, what to do], by soil state */
+const SYM={
+ yellow:{t:"Yellow leaves",wet:["Too much water","Let it dry to its usual test before watering again. If the roots are soft or smell bad, cut those off and replant in fresh, dry mix."],dry:["It dried out too much","Water until it drains from the bottom, and log it as Too dry so it's checked sooner."],ok:["An old leaf, or too little light","One or two yellow lower leaves are normal. If more follow, move it closer to a window."]},
+ crispy:{t:"Crispy tips",wet:["Struggling roots","Wet soil with crispy leaves often means damaged roots. Slide it out of the pot, cut off mushy roots and let it dry more between waterings."],dry:["It dried out too much","Water until it drains from the bottom, and log it as Too dry so it's checked sooner."],ok:["Dry air or mineral build-up","Keep it away from heaters. Flush the pot with plain water once and let it drain. Trim off the brown tips."]},
+ droop:{t:"Drooping",wet:["Possible root rot","Stop watering and check the roots today. Cut off any that are brown and mushy, then replant in fresh mix."],dry:["It's thirsty","Water it well. Most plants perk up within a day."],ok:["A recent move, a cold draft or low light","Keep it in one bright spot away from drafts, and give it a week or two to settle."]},
+ drop:{t:"Dropping leaves",wet:["Too much water","Let it dry out more, and check that no water is sitting in the outer pot."],dry:["It dried out too much","Water it well, then keep the watering steady."],ok:["Stress from a move, a draft or low light","Leave it in one bright spot. A few dropped leaves in winter are normal."]},
+ pale:{t:"Pale or leggy",any:["Too little light","Move it closer to a window and turn it now and then. If the pale patches are only on the side facing the sun, it's sunburn, so move it back instead."]},
+ spots:{t:"Spots",wet:["Leaf spot from staying too wet","Cut off the worst leaves, keep water off the rest, and give it more air and less water."],dry:["Dry damage or sunburn","Water it well and move it out of harsh direct sun. Old marks won't heal, so watch the new leaves."],ok:["Sunburn or pests","Dry, tan patches facing the window are usually sunburn. Tiny pale dots all over usually mean spider mites, so check under the leaves."]},
+ bugs:{t:"Bugs or webbing",list:[["Fine webbing, tiny dots: spider mites","Rinse the leaves, then use insecticidal soap weekly for 3 weeks."],["White fluff: mealybugs","Dab them with rubbing alcohol on a cotton swab. Check again weekly."],["Brown bumps that scrape off: scale","Scrape them off, then use insecticidal soap weekly for 3 weeks."],["Small flies near the soil: fungus gnats","Let the soil dry more, stop banana water and put out yellow sticky traps."]],end:"Keep it away from your other plants until it's clear. Test any spray on one leaf first."},
+ mush:{t:"Mushy stem or base",any:["Rot, so act today","Stop watering. Cut away everything soft until you reach firm, clean tissue. Replant what's left in fresh, dry mix, or root a healthy cutting."]},
+ bloom:{t:"Not flowering",ids:["orchid","goldfish","strelitzia","hydrangea","dahlia1","dahlia2","strawberry","lavender","rhodo"],any:["Usually too little light","Give it the brightest spot it tolerates, and don't overfeed. Many plants only flower in their season."]}
+};
+/* extra advice for particular plants */
+const SNOTE={
+ snake:{droop:"Leaves that have already flopped won't stand up again. Stake them, or cut them at the base. Brighter light keeps new ones upright.",yellow:"Snake plants almost always yellow from too much water."},
+ ponytail:{crispy:"Brown tips are common on ponytail palms and mostly cosmetic. Just trim them.",yellow:"Press the trunk. Firm is good. Soft means rot."},
+ aralia:{drop:"False aralias drop leaves after any move, draft or dry spell. Keep everything steady and it should regrow.",crispy:"It likes humid air, so keep it away from heaters.",spots:"Spider mites love this plant. Check under the leaves first.",yellow:"Yours had some yellow, speckled leaves in December. Check for spider mites."},
+ zigzag:{drop:"Ficus trees often drop leaves after being moved or in low winter light. Don't move it again."},
+ fiddle:{drop:"Fiddle leaf figs react to moves and drafts. Pick one bright spot and leave it there.",spots:"Dark brown patches that spread from the middle or base of the leaf usually mean too much water."},
+ audrey:{drop:"Ficus trees often drop leaves after a move, so choose its new home once and keep it there."},
+ rubber:{drop:"Lower leaves often drop in low light or after a move."},
+ variegated:{pale:"The cream parts are normal. If new leaves come in mostly green, it wants more light.",crispy:"The cream edges brown first, so keep the watering steady."},
+ cutting:{yellow:"Change the water and trim the stem end cleanly. One yellow leaf is normal while it roots.",mush:"Cut back to firm stem, wash the jar and start again with fresh water."},
+ fittonia:{droop:"Fittonias collapse dramatically when dry, and usually recover within hours of watering."},
+ moss:{crispy:"Crispy ends mean the air or soil is too dry. A glass cloche or a bathroom with a window helps a lot."},
+ eucalyptus:{crispy:"Eucalyptus rarely recovers once it dries out fully. Scratch the stems: green is alive, brown and brittle can be cut off."},
+ orchid:{yellow:"One yellow leaf at the very bottom is normal. Cut-back or fading flowers are normal too.",droop:"Check the roots. Silvery means thirsty, firm and green means fine, brown and mushy means rot.",bloom:"A few weeks of cooler nights, around 16–18°C, in a bright spot can trigger a new flower spike."},
+ goldfish:{bloom:"It flowers best in bright light and a snug pot."},
+ strelitzia:{crispy:"Some brown edges are common in dry indoor air. Splits in the leaves are normal.",bloom:"Young plants take several years to flower and often don't indoors."},
+ olive:{drop:"Olives drop leaves when kept too wet or too dark. Yours needs a sunny window."},
+ castiron:{spots:"Bleached or brown patches usually mean direct sun. It prefers shade."},
+ pothos:{pale:"More light brings back the yellow marbling."},pothos2:{pale:"More light brings back the yellow marbling."},
+ swedish:{pale:"Pinch back the long stems and it will fill out."},
+ hydrangea:{drop:"Hydrangeas lose all their leaves in winter. Bare stems with firm buds are healthy.",bloom:"The buds form the summer before, so hard pruning removes them.",droop:"Hydrangeas wilt quickly on hot days, and usually recover by evening if the soil is moist."},
+ dahlia1:{yellow:"In fall and winter, the leaves dying back is normal.",mush:"Throw out mushy tubers so the rot doesn't spread."},dahlia2:{yellow:"In fall and winter, the leaves dying back is normal.",mush:"Throw out mushy tubers so the rot doesn't spread."}
+};
 /* one-off catch-up jobs (once) and jobs that return each year; "p" hides a job when all its plants are removed */
 const JOBS = [
  {id:"c-dahlia",m:[12,1],p:["dahlia1","dahlia2"],t:"Dahlias: cut the dead stems to 10–15 cm and get the tubers somewhere frost-free (4–10°C), dark and mostly dry. They can stay in their pots. Throw out any that are mushy."},
@@ -159,7 +205,7 @@ const JOBS = [
  {id:"leave",m:[12,1,2],p:["hydrangea"],t:"Hydrangea: leave the old flower heads on. If a hard freeze is forecast, wrap the pot and move it against a wall."},
  {id:"lav",m:[3],p:["lavender"],t:"Lavender: trim back by about a third, staying in green growth."},
  {id:"hyd",m:[4],p:["hydrangea"],t:"Hydrangea: once hard frosts are over, cut old flower heads back to the first pair of fat buds."},
- {id:"repot",m:[3,4],t:"Repot any plant with circling roots, one pot size up. Don't feed it for 6 weeks."},
+ {id:"repot",m:[3,4],t:"Refresh the soil: scrape off the top 2–3 cm in each pot and add fresh mix. Repot only plants whose roots are circling or coming out of the bottom, and don't feed those for 6 weeks."},
  {id:"dah-pot",m:[4],p:["dahlia1","dahlia2"],t:"Dahlias: pot up the tubers in fresh mix and start watering lightly."},
  {id:"dah-out",m:[5],p:["dahlia1","dahlia2"],t:"Dahlias: move outside once nights stay above 10°C, and stake them."},
  {id:"rho",m:[5,6],p:["rhodo"],t:"Rhododendron: snap off spent flower clusters soon after they fade."},
@@ -182,14 +228,16 @@ const esc=t=>String(t).replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");
 function cleanTrip(t){if(!t||!Number.isInteger(t.f)||!Number.isInteger(t.t)||t.t<t.f||t.t-t.f>120)return null;
   const o={f:t.f,t:t.t,e:[2,3,4,5,7,10].includes(t.e)?t.e:4,n:typeof t.n==="string"?t.n.slice(0,600):""};
   if(Array.isArray(t.v))o.v=t.v.filter(x=>Array.isArray(x)&&Number.isInteger(x[0])&&Array.isArray(x[1])).slice(0,80).map(x=>[x[0],x[1].filter(i=>PLANTS.some(p=>p.id===i))]);
-  if(t.w&&typeof t.w==="object"){o.w={};for(const p of PLANTS)if(typeof t.w[p.id]==="string")o.w[p.id]=t.w[p.id].slice(0,60);}
+  if(t.w&&typeof t.w==="object"){o.w={};for(const p of PLANTS)if(typeof t.w[p.id]==="string")o.w[p.id]=t.w[p.id].slice(0,90);}
   return o;}
-const clean=s=>{const o={w:{},wc:{},bw:{},bm:{},of:{},z:{},zd:{},g:{},nos:{},where:{},trip:null,jobs:{},gone:{}};if(s&&typeof s==="object"){
+const clean=s=>{const o={w:{},wc:{},bw:{},bm:{},of:{},z:{},zd:{},ls:{},g:{},nos:{},where:{},room:{},theme:"",trip:null,jobs:{},gone:{}};if(s&&typeof s==="object"){
   for(const k of ["w","wc","bw","bm","of"])for(const p of PLANTS)if(s[k]&&Array.isArray(s[k][p.id]))o[k][p.id]=s[k][p.id].filter(Number.isInteger).sort((a,b)=>a-b).slice(-80);
-  for(const p of PLANTS){for(const k of ["zd","nos"])if(s[k]&&Number.isInteger(s[k][p.id]))o[k][p.id]=s[k][p.id];
+  for(const p of PLANTS){for(const k of ["zd","nos","ls"])if(s[k]&&Number.isInteger(s[k][p.id]))o[k][p.id]=s[k][p.id];
     const g=s.g&&s.g[p.id];if(g){o.g[p.id]={};for(const k of ["w","g"])if(Number.isInteger(g[k])&&g[k]>0&&g[k]<=90)o.g[p.id][k]=g[k];}
+    if(s.room&&ROOMS.includes(s.room[p.id]))o.room[p.id]=s.room[p.id];
     if(s.where&&typeof s.where[p.id]==="string"&&s.where[p.id])o.where[p.id]=s.where[p.id].slice(0,60);
     if(s.z&&Number.isInteger(s.z[p.id]))o.z[p.id]=s.z[p.id];if(s.gone&&typeof s.gone[p.id]==="boolean")o.gone[p.id]=s.gone[p.id];}
+  if(["light","dark"].includes(s.theme))o.theme=s.theme;
   o.trip=cleanTrip(s.trip);
   if(s.jobs&&typeof s.jobs==="object")for(const k of Object.keys(s.jobs))if(/^[\w-]+$/.test(k)&&s.jobs[k])o.jobs[k]=true;}
   return o;};
@@ -226,9 +274,14 @@ function hint(p){if(p.verb)return "Replace the jar water";if(p.id==="hydrangea"&
   const m=[...p.check.matchAll(/water (?:only )?when (?:the )?([^.]+)\./gi)].pop(),t=m?m[1]:p.check;return t[0].toUpperCase()+t.slice(1)+"?";}
 /* learns from the last gaps you logged in this season; needs 3, ignores gaps so long they look like a missed log or a trip */
 function learn(p){if(p.verb||resting(p,T))return null;const a=S.w[p.id]||[],cur=gap(p,T),win=isWin(T),G=[];
-  for(let i=1;i<a.length;i++)if(isWin(a[i])===win&&isWin(a[i-1])===win&&T-a[i]<150&&a[i]-a[i-1]<=cur*2.5)G.push(a[i]-a[i-1]);
+  for(let i=1;i<a.length;i++)if(isWin(a[i])===win&&isWin(a[i-1])===win&&a[i-1]>=(S.ls[p.id]||0)&&T-a[i]<150&&a[i]-a[i-1]<=cur*2.5)G.push(a[i]-a[i-1]);
   const L=G.slice(-5);if(L.length<3)return null;const m=[...L].sort((x,y)=>x-y)[L.length>>1],min=cur<=5?1:Math.max(2,Math.round(cur*.15));
   if(Math.abs(m-cur)<min||(S.nos[p.id]!==undefined&&Math.abs(m-S.nos[p.id])<min))return null;return {m,cur};}
+/* "Too dry": aim for 80% of the days it actually went, never under half the plant's starting schedule. S.ls = day the schedule last changed */
+function dryGap(p){const k=isWin(T)?"w":"g",cur=gapOf(p,k),l=(S.w[p.id]||[]).filter(x=>x<T).pop();if(l===undefined)return {cur,n:cur,why:"new"};
+  if(S.ls[p.id]===T)return {cur,n:cur,why:"done"};const el=T-l,low=Math.max(1,Math.round((p[k]||p.g)*.5));
+  if(cur<=low)return {cur,n:cur,why:"low"};let n=Math.min(cur,Math.round(el*.8));if(el<=cur)n=Math.min(n,cur-1);n=Math.max(low,n);return {cur,n,why:n<cur?"":"late"};}
+const setGap=(p,n)=>{(S.g[p.id]||(S.g[p.id]={}))[isWin(T)?"w":"g"]=n;S.ls[p.id]=T;delete S.nos[p.id];};
 const days=n=>n+(n===1?" day":" days");
 function row(p,mode){const n=due(p),l=last("w",p);let s,late="";
   if(mode==="now"){s=(n<T?days(T-n)+" late · ":"")+hint(p);late=n<T?"late":"";}
@@ -236,16 +289,16 @@ function row(p,mode){const n=due(p),l=last("w",p);let s,late="";
   else if(mode==="rest")s="Dormant, no water needed";
   else s="Check "+(n===T+1?"tomorrow":fmt(n))+(l!==null?" · "+verb(p).toLowerCase()+" "+ago(l):"");
   const w=p.verb?"Changed":"Watered";
-  return `<div class="row"><button class="ri" data-a="open" data-p="${p.id}" aria-label="${p.name}, open details"><span class="em">${p.emoji}</span><span><b>${p.name}</b><span class="s ${late}">${s}</span></span></button>${mode==="now"&&!p.verb?`<button class="btn" data-a="damp" data-p="${p.id}" aria-label="Still damp: ${p.name}">Damp</button>`:""}${mode==="now"||mode==="up"?`<button class="btn ${mode==="now"?"go":""}" data-a="water" data-p="${p.id}" aria-label="${w}: ${p.name}">${w}</button>`:mode==="done"?`<span style="padding:0 8px" aria-hidden="true">${l===T?"✅":"👌"}</span>`:""}</div>`;}
+  return `<div class="row"><button class="ri" data-a="open" data-p="${p.id}" aria-label="${p.name}, open details"><span class="em">${p.emoji}</span><span><b>${p.name}</b><span class="s ${late}">${s}</span></span></button>${mode==="now"&&!p.verb?`<button class="btn" data-a="damp" data-p="${p.id}" aria-label="Still damp: ${p.name}">Damp</button><button class="btn dry" data-a="dry" data-p="${p.id}" aria-label="Too dry, watered now: ${p.name}">Too dry</button>`:""}${mode==="now"||mode==="up"?`<button class="btn ${mode==="now"?"go":""}" data-a="water" data-p="${p.id}" aria-label="${w}: ${p.name}">${w}</button>`:mode==="done"?`<span style="padding:0 8px" aria-hidden="true">${l===T?"✅":"👌"}</span>`:""}</div>`;}
 const rows=(L,m)=>`<div class="rows">${L.map(p=>row(p,m)).join("")}</div>`;
 let party=false;
-function winCard(n){return `<div class="win ${party?"play":""}"><svg width="96" height="84" viewBox="0 0 96 84" aria-hidden="true"><path class="stem" d="M48 56V24" stroke="#2d4a2e" stroke-width="4" stroke-linecap="round" fill="none"/><path class="lf l1" d="M47 40C30 40 22 30 20 18c15 0 26 7 27 22z" fill="#6b9e6f"/><path class="lf l2" d="M49 30C50 16 60 8 76 8c-1 14-11 22-27 22z" fill="#2d4a2e"/><path d="M28 54h40l-5 26a3 3 0 0 1-3 2H36a3 3 0 0 1-3-2z" fill="#c4714a"/></svg><b style="font-size:18px">All done for today</b><p class="chk">${n?days(n).replace(/ days?/,"")+(n===1?" plant":" plants")+" looked after.":"Nothing needs checking."}</p></div>`;}
+function winCard(n){return `<div class="win ${party?"play":""}"><svg width="96" height="84" viewBox="0 0 96 84" aria-hidden="true"><path class="stem" d="M48 56V24" stroke="#6b9e6f" stroke-width="4" stroke-linecap="round" fill="none"/><path class="lf l1" d="M47 40C30 40 22 30 20 18c15 0 26 7 27 22z" fill="#8cc08f"/><path class="lf l2" d="M49 30C50 16 60 8 76 8c-1 14-11 22-27 22z" fill="#4f8a55"/><path d="M28 54h40l-5 26a3 3 0 0 1-3 2H36a3 3 0 0 1-3-2z" fill="#c4714a"/></svg><b style="font-size:18px">All done for today</b><p class="chk">${n?days(n).replace(/ days?/,"")+(n===1?" plant":" plants")+" looked after.":"Nothing needs checking."}</p></div>`;}
 function vToday(){const by=(a,b)=>due(a)-due(b),now=dueNow().sort(by),done=doneToday().filter(p=>!now.includes(p)),
     up=live().filter(p=>due(p)>T&&due(p)!==null&&!done.includes(p)).sort(by),z=live().filter(p=>due(p)===null&&!done.includes(p)),tot=now.length+done.length;
   const fd=live().filter(p=>feedNow(p).length);let h=fd.length?`<button class="btn" style="width:100%;margin-bottom:16px" data-a="tab" data-v="feed">🪱 ${fd.length} plant${fd.length>1?"s":""} to feed ›</button>`:"";
   for(const p of live().filter(learn).slice(0,2)){const x=learn(p);h+=`<div class="tip">💡 You water <b>${p.name}</b> about every ${days(x.m)}, but it's set to ${x.cur}. Change it?<div class="acts"><button class="btn go sm" data-a="learn" data-p="${p.id}" data-v="${x.m}">Use ${days(x.m)}</button><button class="btn sm" data-a="keep" data-p="${p.id}" data-v="${x.m}">Keep ${x.cur}</button></div></div>`;}
-  if(now.length){h+=`<div class="hd2"><h2 style="margin-top:0">Check today</h2><span>${done.length} of ${tot} done</span></div><div class="prog"><i style="width:${Math.round(done.length/tot*100)}%"></i></div>`;
-    const i=now.filter(p=>!p.out),o=now.filter(p=>p.out);if(i.length)h+=rows(i,"now");if(o.length)h+=`<h2>Outdoor</h2>`+rows(o,"now");}
+  if(now.length){h+=`<div class="hd2"><h2 style="margin-top:0">Check today</h2><span>${done.length} of ${tot} done</span></div><div class="prog"><i style="width:${Math.round(done.length/tot*100)}%"></i></div><p class="note" style="font-size:13px">Tap <b>Too dry</b> if it had dried out too much. It logs the watering and checks that plant sooner from now on. Mark any damp or too-dry plants first, then tap <b>All watered</b> for the rest.</p>`;
+    for(const m of ROOMS){const L=now.filter(p=>roomOf(p)===m);if(L.length)h+=`<div class="rm"><h2>${m}</h2>${L.length>1?`<button class="btn" data-a="all" data-v="${m}" aria-label="All ${L.length} watered in ${m}">💧 All ${L.length} watered</button>`:""}</div>`+rows(L,"now");}}
   else h+=winCard(done.length);
   if(done.length)h+=`<h2>Done today</h2>`+rows(done,"done");
   const J=jobs();if(J.length)h+=`<h2>Jobs for ${MON[month(T)-1]}</h2><div class="card">`+J.map(j=>{const k=jobKey(j),c=S.jobs[k];return `<label class="job ${c?"done":""}"><input type="checkbox" data-a="job" data-k="${k}" ${c?"checked":""}><span>${j.t}</span></label>`;}).join("")+`</div>`;
@@ -253,7 +306,7 @@ function vToday(){const by=(a,b)=>due(a)-due(b),now=dueNow().sort(by),done=doneT
   if(z.length)h+=`<h2>Resting</h2>`+rows(z,"rest");
   return h;}
 
-const BOTTOM=["fittonia","moss","swedish","aralia","goldfish","pothos","hydrangea","basil","strawberry","variegated"];
+const BOTTOM=["fittonia","moss","swedish","aralia","goldfish","pothos","pothos2","hydrangea","basil","strawberry","variegated"];
 const GROUPS=[["⬇ Bottom water","var(--moss)",p=>!p.verb&&BOTTOM.includes(p.id)],["⬆ Top water","var(--blue)",p=>!p.verb&&!BOTTOM.includes(p.id)],["🫙 In water","var(--muted)",p=>!!p.verb]];
 function calRow(p,D){const e=D[6],l=last("w",p),n0=due(p),W=new Set(S.w[p.id]||[]),ev=[];
   let n=n0;if(n===null){n=T;while(resting(p,n))n++;}else n=Math.max(n,T);
@@ -293,14 +346,14 @@ function vFeed(){const s=T+fweek*7,D=[0,1,2,3,4,5,6].map(i=>s+i),A=live().filter
   return h;}
 
 function vPlants(){const f=p=>{const c=J.filter(e=>e.p===p.id).length;return `<div class="row"><button class="ri" data-a="open" data-p="${p.id}"><span class="em">${p.emoji}</span><span><b>${p.name}</b><span class="s">${S.where[p.id]?esc(S.where[p.id])+" · ":""}${c?c+(c===1?" journal entry":" journal entries"):p.latin}</span></span></button><span class="ar" style="padding-right:8px;color:var(--sage);font-size:20px" aria-hidden="true">›</span></div>`;};
-  const L=live(),G=PLANTS.filter(isGone),i=L.filter(p=>!p.out),o=L.filter(p=>p.out);
-  let h=`<p class="note">Tap a plant for care tips, notes and photos.</p>`;
-  if(i.length)h+=`<h2>Indoor</h2><div class="rows">${i.map(f).join("")}</div>`;
-  if(o.length)h+=`<h2>Outdoor</h2><div class="rows">${o.map(f).join("")}</div>`;
+  const L=live(),G=PLANTS.filter(isGone);
+  let h=`<p class="note">Tap a plant for care tips, notes and photos, or to work out <b>what's wrong</b> with it.</p>`;
+  for(const m of ROOMS){const a=L.filter(p=>roomOf(p)===m);if(a.length)h+=`<h2>${m}</h2><div class="rows">${a.map(f).join("")}</div>`;}
   if(G.length)h+=`<h2>Removed</h2><p class="note">Died or no longer here. Tap Add back if one is still alive.</p><div class="rows">`+G.map(p=>`<div class="row"><div class="ri"><span class="em">${p.emoji}</span><b>${p.name}</b></div><button class="btn" data-a="back" data-p="${p.id}" aria-label="Add back ${p.name}">Add back</button></div>`).join("")+`</div>`;
-  return h+`<h2>Backup</h2><p class="note">Your log, notes and photos are saved only on this phone, and deleting the app icon can erase them. Save a backup file to Files or iCloud Drive now and then.</p><div class="acts" style="margin-top:0"><button class="btn sm go" data-a="backup">Save backup</button><label class="btn sm file">Restore<input type="file" accept=".json,application/json" data-a="restore" aria-label="Restore from a backup file"></label></div>`;}
+  return h+`<h2>Appearance</h2><div class="chips" style="margin-top:0">${[["","Match my phone"],["light","Light"],["dark","Dark"]].map(([k,t])=>`<button class="btn sm ${S.theme===k?"go":""}" aria-pressed="${S.theme===k}" data-a="theme" data-v="${k}">${t}</button>`).join("")}</div><h2>Backup</h2><p class="note">Your log, notes and photos are saved only on this phone, and deleting the app icon can erase them. Save a backup file to Files or iCloud Drive now and then.</p><div class="acts" style="margin-top:0"><button class="btn sm go" data-a="backup">Save backup</button><label class="btn sm file">Restore<input type="file" accept=".json,application/json" data-a="restore" aria-label="Restore from a backup file"></label></div>`;}
 
 /* notes and photos live in IndexedDB: "j" = entries, "img" = resized photos */
+let sy=null,so=null;
 let J=[],pid=null,from="plants",draft={},shot=null,dbOK=true;
 const db=new Promise((ok,no)=>{let q;try{q=indexedDB.open("plantcare",1);}catch(e){return no(e);}q.onupgradeneeded=()=>{q.result.createObjectStore("j",{keyPath:"id"});q.result.createObjectStore("img");};q.onsuccess=()=>ok(q.result);q.onerror=()=>no(q.error);});
 const tx=(mode,fn)=>db.then(d=>new Promise((ok,no)=>{const t=d.transaction(["j","img"],mode),q=fn(t.objectStore("j"),t.objectStore("img"));t.oncomplete=()=>ok(q?q.result:null);t.onerror=t.onabort=()=>no(t.error);}));
@@ -312,14 +365,21 @@ function fillImgs(){document.querySelectorAll("img[data-img]").forEach(i=>tx("re
 function shrink(file){return new Promise((ok,no)=>{const u=URL.createObjectURL(file),i=new Image();i.onload=()=>{const k=Math.min(1,1200/Math.max(i.naturalWidth,i.naturalHeight)),c=document.createElement("canvas");c.width=Math.max(1,Math.round(i.naturalWidth*k));c.height=Math.max(1,Math.round(i.naturalHeight*k));c.getContext("2d").drawImage(i,0,0,c.width,c.height);URL.revokeObjectURL(u);ok(c.toDataURL("image/jpeg",.78));};i.onerror=()=>{URL.revokeObjectURL(u);no();};i.src=u;});}
 const long=n=>fmt(n)+", "+year(n);
 
+function vHelp(p){const K=Object.keys(SYM).filter(k=>!SYM[k].ids||SYM[k].ids.includes(p.id)),x=sy&&SYM[sy];
+  let h=`<h2>Something wrong?</h2><div class="card"><p class="chk" style="margin:0">What do you see?</p><div class="chips">${K.map(k=>`<button class="btn sm ${sy===k?"go":""}" aria-pressed="${sy===k}" data-a="sym" data-v="${k}">${SYM[k].t}</button>`).join("")}</div>`;
+  if(x){const ask=x.wet&&!p.verb;if(ask)h+=`<p class="chk" style="margin-top:16px">How does the soil feel a few cm down?</p><div class="chips">${[["wet","Wet"],["ok","Lightly moist"],["dry","Dry"]].map(([k,t])=>`<button class="btn sm ${so===k?"go":""}" aria-pressed="${so===k}" data-a="soil" data-v="${k}">${t}</button>`).join("")}</div>`;
+    const n=(SNOTE[p.id]||{})[sy],L=x.list||(x.any?[x.any]:ask?(so?[x[so]]:null):n?[]:[["Tired water or a cut end that's rotting","Change the water and trim the stem cleanly."]]);
+    if(L){h+=`<div class="ans">${n?`<p><b>For this plant:</b> ${n}</p>`:""}${L.map(([a,b])=>`<p><b>${x.list?"":"Most likely: "}${a}${x.list?"":"."}</b><br>${b}</p>`).join("")}${x.end?`<p>${x.end}</p>`:""}</div><div class="acts"><button class="btn sm" data-a="symnote" data-v="${x.t}${so&&ask?", soil "+({wet:"wet",ok:"lightly moist",dry:"dry"}[so]):""}.">Add to journal</button></div>`;}}
+  return h+`</div>`;}
 function vPlant(){const p=PLANTS.find(x=>x.id===pid),l=last("w",p),k=isWin(T)?"w":"g",E=J.filter(e=>e.p===pid),P=E.filter(e=>e.ph);
   let h=`<button class="btn sm" data-a="shut">‹ Back</button><div class="top" style="margin:14px 0 6px"><span class="em" style="font-size:34px">${p.emoji}</span><div class="nm"><b style="font-size:21px">${p.name}</b><span>${p.latin}</span></div></div>`;
-  h+=`<div class="acts"><button class="btn go" data-a="water" data-p="${p.id}">💧 ${verb(p)} today</button></div><p class="note" style="margin:10px 0 0">${resting(p,T)?"Dormant right now, no water needed.":(l===null?"Nothing logged yet.":verb(p)+" "+ago(l)+".")+" Next check: "+(due(p)<=T?"today":fmt(due(p)))+"."}</p>`;
+  h+=`<div class="acts"><button class="btn go" data-a="water" data-p="${p.id}">💧 ${verb(p)} today</button>${p.verb||resting(p,T)?"":`<button class="btn dry" data-a="dry" data-p="${p.id}">Watered, was too dry</button>`}</div><p class="note" style="margin:10px 0 0">${resting(p,T)?"Dormant right now, no water needed.":(l===null?"Nothing logged yet.":verb(p)+" "+ago(l)+".")+" Next check: "+(due(p)<=T?"today":fmt(due(p)))+"."}</p>`;
+  h+=vHelp(p);
   h+=`<h2>Journal</h2><div class="card">${dbOK?"":`<p class="chk late">Notes and photos can't be saved in this browser.</p>`}<label class="fld" style="margin-top:0">New note<textarea id="jt" data-a="draft" rows="2" style="height:auto" placeholder="How is it doing?">${esc(draft[pid]||"")}</textarea></label><div class="chips">${["Repotted","New leaf","Pruned","Pests"].map(t=>`<button class="btn sm" data-a="chip" data-v="${t}">${t}</button>`).join("")}</div>${shot?`<img class="prev" src="${shot}" alt="Photo to add">`:""}<div class="acts"><label class="btn file">📷 ${shot?"Change":"Photo"}<input type="file" accept="image/*" data-a="photo" aria-label="Add a photo"></label><button class="btn go" data-a="jsave">Save entry</button></div></div>`;
   if(P.length>1){const a=P[P.length-1],b=P[0];h+=`<h2>Then and now</h2><div class="cmp">${[a,b].map(e=>`<figure><img data-img="${e.id}" alt="${p.name} on ${long(e.d)}"><figcaption>${long(e.d)}</figcaption></figure>`).join("")}</div>`;}
   if(E.length)h+=`<h2>History</h2><div class="card">`+E.map(e=>`<div class="ent"><div class="m"><span>${long(e.d)}</span><button data-a="jdel" data-v="${e.id}" aria-label="Delete entry from ${long(e.d)}">Delete</button></div>${e.t?`<p>${esc(e.t)}</p>`:""}${e.ph?`<img data-img="${e.id}" alt="${p.name} on ${long(e.d)}">`:""}</div>`).join("")+`</div>`;
   h+=`<h2>Care</h2><div class="card"><dl style="margin:0"><dt style="margin-top:0">Water</dt><dd>${p.check}${p.verb?"":` ${BOTTOM.includes(p.id)?"Water from the bottom":"Water from the top"}.`}</dd><dt>Light</dt><dd>${p.light}</dd>${feeds(p).length?`<dt>Food</dt>${feeds(p).map(x=>`<dd>${TYPES[x].e} ${TYPES[x].t} ${feedText(p,x)}${last(x,p)!==null?" (last: "+fmt(last(x,p))+")":""}</dd>`).join("")}`:""}<dt>Tips</dt><dd>${p.care}</dd></dl>${feeds(p).length?`<div class="chips">${feeds(p).map(x=>`<button class="btn sm" data-a="feed" data-k="${x}" data-p="${p.id}">${TYPES[x].e} ${TYPES[x].t} today</button>`).join("")}</div>`:""}</div>`;
-  h+=`<h2>Settings</h2><div class="card"><label class="fld" style="margin-top:0">Where it lives (helps a plant sitter)<input type="text" maxlength="60" data-a="where" data-p="${p.id}" value="${esc(S.where[p.id]||"")}" placeholder="${p.out?"Balcony":"Kitchen windowsill"}"></label><div class="two"><label class="fld">Last ${p.verb?"changed":"watered"}<input type="date" data-a="date" data-p="${p.id}" max="${iso(T)}" value="${l===null?"":iso(l)}"></label>${resting(p,T)?"":`<label class="fld">Check every (days)<input type="number" inputmode="numeric" min="1" max="90" data-a="gap" data-p="${p.id}" value="${gapOf(p,k)}"></label>`}</div>${resting(p,T)?"":`<p class="chk" style="color:var(--muted)">This is the ${k==="w"?"winter":"growing season"} schedule. The ${k==="w"?"growing season":"winter"} one is ${k==="w"||p.w?"every "+days(gapOf(p,k==="w"?"g":"w")):"no watering"}.</p>`}<div class="acts"><button class="btn sm" data-a="gone" data-p="${p.id}">Remove plant</button></div></div>`;
+  h+=`<h2>Settings</h2><div class="card"><label class="fld" style="margin-top:0">Room<select data-a="room" data-p="${p.id}">${ROOMS.map(m=>`<option ${roomOf(p)===m?"selected":""}>${m}</option>`).join("")}</select></label><label class="fld">Exact spot (helps a plant sitter)<input type="text" maxlength="60" data-a="where" data-p="${p.id}" value="${esc(S.where[p.id]||"")}" placeholder="On the windowsill"></label><div class="two"><label class="fld">Last ${p.verb?"changed":"watered"}<input type="date" data-a="date" data-p="${p.id}" max="${iso(T)}" value="${l===null?"":iso(l)}"></label>${resting(p,T)?"":`<label class="fld">Check every (days)<input type="number" inputmode="numeric" min="1" max="90" data-a="gap" data-p="${p.id}" value="${gapOf(p,k)}"></label>`}</div>${resting(p,T)?"":`<p class="chk" style="color:var(--muted)">This is the ${k==="w"?"winter":"growing season"} schedule. The ${k==="w"?"growing season":"winter"} one is ${k==="w"||p.w?"every "+days(gapOf(p,k==="w"?"g":"w")):"no watering"}.</p>`}<div class="acts"><button class="btn sm" data-a="gone" data-p="${p.id}">Remove plant</button></div></div>`;
   return h;}
 
 /* plant sitter: the whole plan travels inside the link, after the #, so no server is involved */
@@ -329,7 +389,7 @@ function plan(t){const v=[],L=live(),st={};for(const p of L){const l=last("w",p)
   return v;}
 const enc=o=>{let b="";new TextEncoder().encode(JSON.stringify(o)).forEach(x=>b+=String.fromCharCode(x));return btoa(b).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"");};
 const dec=t=>JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(t.replace(/-/g,"+").replace(/_/g,"/")),c=>c.charCodeAt(0))));
-const pack=t=>{const v=plan(t),ids=new Set(v.flatMap(x=>x[1])),w={};for(const i of ids){const p=PLANTS.find(x=>x.id===i);const q=S.where[i]||(p.out?"Balcony":"");if(q)w[i]=q;}return {f:t.f,t:t.t,e:t.e,n:t.n,v,w};};
+const pack=t=>{const v=plan(t),ids=new Set(v.flatMap(x=>x[1])),w={};for(const i of ids){const p=PLANTS.find(x=>x.id===i);w[i]=roomOf(p)+(S.where[i]?", "+S.where[i]:"");}return {f:t.f,t:t.t,e:t.e,n:t.n,v,w};};
 const link=o=>location.href.split(/[?#]/)[0]+"#sitter="+enc(o);
 function vSit(){if(!trip)trip=S.trip?{f:S.trip.f,t:S.trip.t,e:S.trip.e,n:S.trip.n}:{f:T+7,t:T+20,e:4,n:""};const t=trip,bad=t.t<t.f?"The return date is before the start date.":t.t-t.f>120?"Trips can be up to 120 days.":"";
   let h="";const past=S.trip&&S.trip.v?S.trip.v.filter(x=>x[0]<=T):[];
@@ -362,7 +422,10 @@ async function restore(file){let o;try{o=JSON.parse(await file.text());}catch(e)
   try{await tx("readwrite",(j,m)=>{j.clear();m.clear();for(const e of E){j.put(e);if(e.ph)m.put(I[e.id],e.id);}});J=E;sortJ();}catch(e){if(E.length)return toast("The notes and photos couldn't be restored");}
   S=clean(o.s);trip=null;save();render();toast(saveOK?"Backup restored":"The backup couldn't be saved");}
 
-function render(){T=today();const d=dt(T);
+const mq=matchMedia("(prefers-color-scheme: dark)");
+function theme(){const d=(sitter&&!preview?"":S.theme)||(mq.matches?"dark":"light");document.documentElement.dataset.theme=d;$("meta[name=theme-color]").content=d==="dark"?"#1f3522":"#2d4a2e";}
+mq.addEventListener("change",theme);
+function render(){T=today();const d=dt(T);theme();
   if(sitter){$("#root").innerHTML=`<header><h1>Plant sitting</h1><p>${fmt(sitter.f)} – ${fmt(sitter.t)} · ${sitter.v.length} visit${sitter.v.length===1?"":"s"}</p></header><main>${vSitter()}</main>`;return;}
   const V={today:vToday,cal:vCal,feed:vFeed,plants:vPlants,plant:vPlant,sit:vSit},on=tab==="plant"?from:tab;
   $("#root").innerHTML=`<header><h1>Plant Care</h1><p>${WD[d.getUTCDay()]}, ${fmt(T)} · ${live().length} plants · ${isWin(T)?"winter":"growing season"} schedule</p></header>
@@ -379,14 +442,20 @@ document.addEventListener("click",e=>{const b=e.target.closest("button[data-a]")
   if(a==="tab"){tab=b.dataset.v;week=0;fweek=0;render();scrollTo(0,0);}
   else if(a==="wk"){week+=+b.dataset.v;render();}
   else if(a==="water")act(p.name+": "+verb(p).toLowerCase()+" today",()=>{add("w",p.id,T);delete S.z[p.id];});
+  else if(a==="all"){const L=dueNow().filter(p=>roomOf(p)===b.dataset.v);act(b.dataset.v+": "+L.length+" watered",()=>L.forEach(p=>{add("w",p.id,T);delete S.z[p.id];}));}
+  else if(a==="sym"){sy=sy===b.dataset.v?null:b.dataset.v;so=null;render();}
+  else if(a==="soil"){so=b.dataset.v;render();}
+  else if(a==="symnote"){draft[pid]=((draft[pid]||"").trim()+" "+b.dataset.v).trim();render();$("#jt").focus();}
+  else if(a==="theme"){S.theme=b.dataset.v;save();render();}
+  else if(a==="dry"){const x=dryGap(p);act(p.name+": watered"+({new:". Next time I'll know how long it lasted",done:", schedule already changed today",low:". It's already checked often, so try a bigger pot or less sun",late:". It was overdue, so the schedule stays at "+days(x.cur)}[x.why]||", now every "+days(x.n)),()=>{add("w",p.id,T);delete S.z[p.id];delete S.zd[p.id];if(x.n<x.cur)setGap(p,x.n);});}
   else if(a==="damp"){const n=Math.min(7,Math.max(1,Math.round(gap(p,T)/4)));act(p.name+": check again "+(n===1?"tomorrow":"in "+n+" days"),()=>{S.z[p.id]=T+n;S.zd[p.id]=T;});}
   else if(a==="feed"){const K=b.dataset.k.split(",");act(p.name+": "+K.map(k=>TYPES[k].t.toLowerCase()).join(" and ")+" logged",()=>K.forEach(k=>add(k,p.id,T)));}
   else if(a==="fwk"){fweek+=+b.dataset.v;render();}
   else if(a==="fjump"){fweek=+b.dataset.v;render();}
   else if(a==="gone"){tab=from;act(p.name+" removed",()=>{S.gone[p.id]=true;});scrollTo(0,0);}
-  else if(a==="open"){back=scrollY;from=tab;pid=p.id;tab="plant";shot=null;render();scrollTo(0,0);}
+  else if(a==="open"){back=scrollY;from=tab;pid=p.id;tab="plant";shot=null;sy=so=null;render();scrollTo(0,0);}
   else if(a==="shut"){tab=from;shot=null;render();scrollTo(0,back);}
-  else if(a==="learn")act(p.name+": now every "+days(+b.dataset.v),()=>{(S.g[p.id]||(S.g[p.id]={}))[isWin(T)?"w":"g"]=+b.dataset.v;delete S.nos[p.id];});
+  else if(a==="learn")act(p.name+": now every "+days(+b.dataset.v),()=>setGap(p,+b.dataset.v));
   else if(a==="keep")act(p.name+": schedule kept",()=>{S.nos[p.id]=+b.dataset.v;});
   else if(a==="chip"){const x=$("#jt");x.value=(x.value.trim()?x.value.trim()+" ":"")+b.dataset.v+". ";draft[pid]=x.value;x.focus();}
   else if(a==="jsave"){const t=(draft[pid]||"").trim().slice(0,2000);if(!t&&!shot)return toast("Write a note or add a photo first");
@@ -408,7 +477,8 @@ document.addEventListener("change",e=>{const i=e.target,a=i.dataset.a;T=today();
   if(a==="photo"){const f=i.files[0];if(f)shrink(f).then(x=>{shot=x;render();},()=>toast("That photo couldn't be opened"));return;}
   if(a==="restore"){const f=i.files[0];i.value="";if(f)restore(f);return;}
   if(a==="where"){const v=i.value.trim().slice(0,60);if(v)S.where[i.dataset.p]=v;else delete S.where[i.dataset.p];save();toast(saveOK?"Saved":"Couldn't save");return;}
-  if(a==="gap"){const n=Math.round(+i.value),p=PLANTS.find(x=>x.id===i.dataset.p);if(!(n>=1&&n<=90)){i.value=gap(p,T);return toast("Choose 1 to 90 days");}act(p.name+": every "+days(n),()=>{(S.g[p.id]||(S.g[p.id]={}))[isWin(T)?"w":"g"]=n;delete S.nos[p.id];});return;}
+  if(a==="room"){S.room[i.dataset.p]=i.value;save();toast(saveOK?"Moved to "+i.value:"Couldn't save");return;}
+  if(a==="gap"){const n=Math.round(+i.value),p=PLANTS.find(x=>x.id===i.dataset.p);if(!(n>=1&&n<=90)){i.value=gap(p,T);return toast("Choose 1 to 90 days");}act(p.name+": every "+days(n),()=>setGap(p,n));return;}
   if(a==="te"){trip.e=+i.value;render();return;}
   if((a==="tf"||a==="tt")){if(i.value){const n=Math.round(Date.parse(i.value+"T00:00:00Z")/864e5);if(a==="tf"){const len=trip.t-trip.f;trip.f=n;if(trip.t<n)trip.t=n+Math.max(len,0);}else trip.t=n;}render();return;}
   if(a==="job"){if(i.checked)S.jobs[i.dataset.k]=true;else delete S.jobs[i.dataset.k];save();i.closest("label").classList.toggle("done",i.checked);if(!saveOK)render();}
