@@ -108,6 +108,8 @@ html[data-theme=dark] header,html[data-theme=dark] nav,html[data-theme=dark] #ba
 html[data-theme=dark] .dot.due{background:#4f8354}
 .rm{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:20px 0 8px}.rm h2{margin:0}.rm .btn{font:13px -apple-system,system-ui,sans-serif;padding:0 13px}
 .ans{margin-top:16px;padding-top:12px;border-top:1px solid var(--rule);font-size:15px;line-height:1.45}.ans p{margin:0 0 10px}
+.how{display:block;width:max-content;font:600 11px -apple-system,system-ui,sans-serif;color:var(--topw);margin-top:2px}.how.bot{color:var(--accent)}
+:root{--topw:#2f6079}html[data-theme=dark]{--topw:#94c8e0}
 </style>
 </head>
 <body>
@@ -289,7 +291,7 @@ function row(p,mode){const n=due(p),l=last("w",p);let s,late="";
   else if(mode==="rest")s="Dormant, no water needed";
   else s="Check "+(n===T+1?"tomorrow":fmt(n))+(l!==null?" · "+verb(p).toLowerCase()+" "+ago(l):"");
   const w=p.verb?"Changed":"Watered";
-  return `<div class="row"><button class="ri" data-a="open" data-p="${p.id}" aria-label="${p.name}, open details"><span class="em">${p.emoji}</span><span><b>${p.name}</b><span class="s ${late}">${s}</span></span></button>${mode==="now"&&!p.verb?`<button class="btn" data-a="damp" data-p="${p.id}" aria-label="Still damp: ${p.name}">Damp</button><button class="btn dry" data-a="dry" data-p="${p.id}" aria-label="Too dry, watered now: ${p.name}">Too dry</button>`:""}${mode==="now"||mode==="up"?`<button class="btn ${mode==="now"?"go":""}" data-a="water" data-p="${p.id}" aria-label="${w}: ${p.name}">${w}</button>`:mode==="done"?`<span style="padding:0 8px" aria-hidden="true">${l===T?"✅":"👌"}</span>`:""}</div>`;}
+  return `<div class="row"><button class="ri" data-a="open" data-p="${p.id}" aria-label="${p.name}, open details"><span class="em">${p.emoji}</span><span><b>${p.name}</b>${p.verb||mode==="rest"||mode==="done"?"":BOTTOM.includes(p.id)?`<span class="how bot">↓ Bottom water</span>`:`<span class="how">↑ Top water</span>`}<span class="s ${late}">${s}</span></span></button>${mode==="now"&&!p.verb?`<button class="btn" data-a="damp" data-p="${p.id}" aria-label="Still damp: ${p.name}">Damp</button><button class="btn dry" data-a="dry" data-p="${p.id}" aria-label="Too dry, watered now: ${p.name}">Too dry</button>`:""}${mode==="now"||mode==="up"?`<button class="btn ${mode==="now"?"go":""}" data-a="water" data-p="${p.id}" aria-label="${w}: ${p.name}">${w}</button>`:mode==="done"?`<span style="padding:0 8px" aria-hidden="true">${l===T?"✅":"👌"}</span>`:""}</div>`;}
 const rows=(L,m)=>`<div class="rows">${L.map(p=>row(p,m)).join("")}</div>`;
 let party=false;
 function winCard(n){return `<div class="win ${party?"play":""}"><svg width="96" height="84" viewBox="0 0 96 84" aria-hidden="true"><path class="stem" d="M48 56V24" stroke="#6b9e6f" stroke-width="4" stroke-linecap="round" fill="none"/><path class="lf l1" d="M47 40C30 40 22 30 20 18c15 0 26 7 27 22z" fill="#8cc08f"/><path class="lf l2" d="M49 30C50 16 60 8 76 8c-1 14-11 22-27 22z" fill="#4f8a55"/><path d="M28 54h40l-5 26a3 3 0 0 1-3 2H36a3 3 0 0 1-3-2z" fill="#c4714a"/></svg><b style="font-size:18px">All done for today</b><p class="chk">${n?days(n).replace(/ days?/,"")+(n===1?" plant":" plants")+" looked after.":"Nothing needs checking."}</p></div>`;}
